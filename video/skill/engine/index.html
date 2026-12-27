@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>launch video</title>
+<style>
+html,body{margin:0;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;overflow:hidden;transform-origin:0 0}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:10px 14px;font:13px/1.3 system-ui;color:#fff;background:rgba(0,0,0,.72);display:none;gap:14px;align-items:center;z-index:99}
+#bar input{flex:1}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="bar"><button id="pp">Play</button><input id="sk" type="range" min="0" value="0"><span id="lb"></span></div>
+<script type="module">
+import { run } from './core.js';
+import './scenes.js';
+import './scenes2.js';
+const own = await (await fetch('own/index.json')).json().catch(() => []);
+for (const f of own) await import('./own/' + f + '?' + Date.now());
+try { await run(); } catch (e) { window.failed = String(e.message || e); document.body.insertAdjacentHTML('beforeend', '<pre style="color:#f66;padding:20px">' + window.failed + '</pre>'); throw e; }
+// opened by a person: fit to the window, space plays, arrows step a frame
+if (!new URLSearchParams(location.search).has('still')) {
+  const F = window.film, $ = (i) => document.getElementById(i), a = new Audio('out/ticks.wav'); let on = false, t = 0, t0 = 0;
+  const fit = () => { $('stage').style.transform = `scale(${Math.min(innerWidth / F.W, (innerHeight - 44) / F.H)})`; }; fit(); onresize = fit;
+  $('bar').style.display = 'flex'; $('sk').max = F.frames - 1;
+  const show = () => { window.render(t); const f = Math.floor(t * 30), i = F.shots.findLastIndex((s) => s.from <= f); $('sk').value = f; $('lb').textContent = `shot ${i + 1} ${F.shots[i].scene}  frame ${f}`; };
+  const play = (v) => { on = v; $('pp').textContent = v ? 'Pause' : 'Play'; if (v) { if (t >= F.frames / 30 - 0.05) t = 0; t0 = performance.now() - t * 1000; a.currentTime = t; a.play().catch(() => {}); requestAnimationFrame(loop); } else a.pause(); };
+  const loop = () => { if (!on) return; t = (performance.now() - t0) / 1000; if (t >= F.frames / 30) { t = F.frames / 30 - 0.001; play(false); } show(); if (on) requestAnimationFrame(loop); };
+  $('pp').onclick = () => play(!on); $('sk').oninput = (e) => { play(false); t = e.target.value / 30 + 0.001; show(); };
+  onkeydown = (e) => { if (e.key === ' ') { e.preventDefault(); play(!on); } if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { play(false); t = Math.max(0, t + (e.key === 'ArrowRight' ? 1 : -1) / 30); show(); } }; show();
+}
+</script>
+</body>
+</html>

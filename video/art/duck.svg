@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 560" width="520" height="560">
+  <!-- tail flick -->
+  <path d="M428 330 q52 -28 66 -72 q-6 58 -66 92 Z" fill="#c9c9c9"/>
+  <!-- body -->
+  <ellipse cx="255" cy="400" rx="175" ry="118" fill="#d3d3d3"/>
+  <!-- head -->
+  <circle cx="172" cy="215" r="92" fill="#dcdcdc"/>
+  <!-- beak -->
+  <path d="M96 196 L18 214 q-6 4 0 9 L98 244 q14 -12 14 -26 q0 -14 -16 -22 Z" fill="#6c6c6c"/>
+  <!-- eye -->
+  <circle cx="148" cy="182" r="11" fill="#1c1c1c"/>
+  <!-- wing -->
+  <path d="M196 392 q66 -46 138 -8 q-72 52 -138 8 Z" fill="#9d9d9d"/>
+  <path d="M216 400 q54 -30 106 -6" stroke="#8b8b8b" stroke-width="7" fill="none" stroke-linecap="round"/>
+</svg>

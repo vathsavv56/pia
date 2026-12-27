@@ -1,0 +1,237 @@
+{
+ "seed": 381006,
+ "look": "arcade",
+ "W": 1920,
+ "H": 1080,
+ "frames": 210,
+ "hand": {
+  "stance": "riot",
+  "shape": "square",
+  "glyphs": "plus",
+  "rhythm": "bursts",
+  "ending": "end-type",
+  "tick": "relay",
+  "prints": [
+   "pixel",
+   "bayer"
+  ]
+ },
+ "palette": {
+  "main": "#f6642b",
+  "dark": "#191515",
+  "light": "#f2ede6",
+  "all": [
+   "#f6642b",
+   "#3b82f6",
+   "#22c55e",
+   "#ef4444",
+   "#c8e003",
+   "#19c1c3",
+   "#d53bbc",
+   "#f2ede6"
+  ],
+  "colours": [
+   "#f6642b",
+   "#3b82f6",
+   "#22c55e",
+   "#ef4444",
+   "#c8e003",
+   "#19c1c3",
+   "#d53bbc"
+  ]
+ },
+ "shots": [
+  {
+   "scene": "envelope",
+   "from": 0,
+   "len": 3,
+   "hex": "#f6642b",
+   "seed": 81278,
+   "pick": 0
+  },
+  {
+   "scene": "initials",
+   "from": 3,
+   "len": 3,
+   "hex": "#191515",
+   "seed": 27024,
+   "pick": 29
+  },
+  {
+   "scene": "dither-sweep",
+   "from": 6,
+   "len": 3,
+   "hex": "#d53bbc",
+   "seed": 58546,
+   "pick": 5
+  },
+  {
+   "scene": "name",
+   "from": 9,
+   "len": 3,
+   "hex": "#c8e003",
+   "seed": 70154,
+   "pick": 11
+  },
+  {
+   "scene": "keys",
+   "from": 12,
+   "len": 3,
+   "hex": "#3b82f6",
+   "seed": 58651,
+   "pick": 24
+  },
+  {
+   "scene": "glyph-mark",
+   "from": 15,
+   "len": 3,
+   "hex": "#f2ede6",
+   "seed": 73496,
+   "pick": 10
+  },
+  {
+   "scene": "bars",
+   "from": 18,
+   "len": 3,
+   "hex": "#ef4444",
+   "seed": 95378,
+   "pick": 16
+  },
+  {
+   "scene": "departures",
+   "from": 21,
+   "len": 11,
+   "hex": "#191515",
+   "seed": 94755,
+   "pick": 48
+  },
+  {
+   "scene": "dither-clouds",
+   "from": 32,
+   "len": 11,
+   "hex": "#f6642b",
+   "seed": 8048,
+   "pick": 10
+  },
+  {
+   "scene": "phone-list",
+   "from": 43,
+   "len": 11,
+   "hex": "#19c1c3",
+   "seed": 50834,
+   "pick": 7
+  },
+  {
+   "scene": "word",
+   "from": 54,
+   "len": 4,
+   "hex": "#3b82f6",
+   "seed": 9749,
+   "pick": 21
+  },
+  {
+   "scene": "stickers",
+   "from": 58,
+   "len": 4,
+   "hex": "#ef4444",
+   "seed": 4047,
+   "pick": 50
+  },
+  {
+   "scene": "word",
+   "from": 62,
+   "len": 4,
+   "hex": "#f2ede6",
+   "seed": 51121,
+   "pick": 22
+  },
+  {
+   "scene": "word",
+   "from": 66,
+   "len": 4,
+   "hex": "#c8e003",
+   "seed": 5249,
+   "pick": 23
+  },
+  {
+   "scene": "word",
+   "from": 70,
+   "len": 4,
+   "hex": "#f6642b",
+   "seed": 15335,
+   "pick": 24
+  },
+  {
+   "scene": "url",
+   "from": 74,
+   "len": 7,
+   "hex": "#d53bbc",
+   "seed": 88062,
+   "pick": 14
+  },
+  {
+   "scene": "month",
+   "from": 81,
+   "len": 8,
+   "hex": "#22c55e",
+   "seed": 534,
+   "pick": 1
+  },
+  {
+   "scene": "crayon",
+   "from": 89,
+   "len": 9,
+   "hex": "#f2ede6",
+   "seed": 11724,
+   "pick": 24
+  },
+  {
+   "scene": "tagline",
+   "from": 98,
+   "len": 11,
+   "hex": "#19c1c3",
+   "seed": 99112,
+   "pick": 5
+  },
+  {
+   "scene": "scatter",
+   "from": 109,
+   "len": 13,
+   "hex": "#3b82f6",
+   "seed": 85740,
+   "pick": 50
+  },
+  {
+   "scene": "lines",
+   "from": 122,
+   "len": 15,
+   "hex": "#c8e003",
+   "seed": 80972,
+   "pick": 6
+  },
+  {
+   "scene": "landscape",
+   "from": 137,
+   "len": 17,
+   "hex": "#191515",
+   "seed": 34340,
+   "pick": 0
+  },
+  {
+   "scene": "round-text",
+   "from": 154,
+   "len": 19,
+   "hex": "#f2ede6",
+   "seed": 54571,
+   "pick": 18
+  },
+  {
+   "scene": "end-type",
+   "from": 173,
+   "len": 37,
+   "hex": "#191515",
+   "seed": 28309,
+   "pick": 0
+  }
+ ]
+}

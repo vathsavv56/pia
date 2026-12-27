@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 500" width="480" height="500">
+  <g transform="rotate(-3 240 240)">
+    <!-- the note, bottom-right corner lifted away -->
+    <path d="M55 55 H425 V290 L290 425 H55 Z" fill="#dedede"/>
+    <!-- adhesive strip -->
+    <path d="M55 55 H425 V82 H55 Z" fill="#cdcdcd"/>
+    <!-- writing -->
+    <rect x="88" y="112" width="230" height="12" rx="6" fill="#8f8f8f"/>
+    <rect x="88" y="144" width="290" height="12" rx="6" fill="#8f8f8f"/>
+    <rect x="88" y="176" width="210" height="12" rx="6" fill="#8f8f8f"/>
+    <rect x="88" y="208" width="290" height="12" rx="6" fill="#8f8f8f"/>
+    <rect x="88" y="240" width="160" height="12" rx="6" fill="#8f8f8f"/>
+    <!-- the curl -->
+    <path d="M290 425 L425 290 L425 425 Z" fill="#9c9c9c"/>
+    <path d="M290 425 L425 290" stroke="#767676" stroke-width="6"/>
+  </g>
+</svg>

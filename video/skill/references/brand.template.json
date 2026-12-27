@@ -1,0 +1,15 @@
+{
+  "name": "Your name",
+  "mark": { "file": "mark.svg" },
+  "colors": { "main": "#3355ff" },
+  "fonts": {},
+  "url": "",
+  "tagline": [],
+  "lines": [],
+  "words": [],
+  "list": [],
+  "chat": [],
+  "world": [],
+  "dials": { "loud": 0.5, "play": 0.5, "clean": 0.5, "hand": 0.5 },
+  "avoid": []
+}

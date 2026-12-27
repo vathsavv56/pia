@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" width="600" height="520">
+  <!-- yesterday's ring stains -->
+  <ellipse cx="150" cy="440" rx="92" ry="26" fill="none" stroke="#d6d6d6" stroke-width="9"/>
+  <ellipse cx="268" cy="468" rx="54" ry="15" fill="none" stroke="#c9c9c9" stroke-width="7"/>
+  <!-- handle -->
+  <path d="M470 205 C575 190 575 350 470 335" fill="none" stroke="#b0b0b0" stroke-width="30" stroke-linecap="round"/>
+  <!-- mug -->
+  <path d="M280 165 H464 V428 q0 40 -40 40 H320 q-40 0 -40 -40 Z" fill="#b4b4b4"/>
+  <!-- cold coffee, seen from above -->
+  <ellipse cx="372" cy="165" rx="92" ry="26" fill="#3a3a3a"/>
+  <ellipse cx="372" cy="165" rx="92" ry="26" fill="none" stroke="#d9d9d9" stroke-width="6"/>
+  <!-- side highlight -->
+  <path d="M298 200 V415" stroke="#cfcfcf" stroke-width="10" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,142 @@
+{
+  "name": "Pia",
+  "mark": {
+    "file": "mark.svg"
+  },
+  "colors": {
+    "main": "#f6642b",
+    "dark": "#191515",
+    "light": "#f2ede6",
+    "accents": [
+      "#3b82f6",
+      "#22c55e",
+      "#ef4444"
+    ]
+  },
+  "fonts": {
+    "display": {
+      "family": "Space Grotesk",
+      "file": "fonts/space-grotesk-700.woff2",
+      "weight": 700,
+      "range": "700"
+    },
+    "text": {
+      "family": "Space Grotesk",
+      "file": "fonts/space-grotesk-500.woff2",
+      "weight": 500,
+      "range": "500"
+    },
+    "mono": {
+      "family": "Space Mono",
+      "file": "fonts/space-mono-400.woff2",
+      "weight": 400,
+      "range": "400"
+    }
+  },
+  "url": "pia-beta.vercel.app",
+  "tagline": [
+    "send the request.",
+    "see what comes back."
+  ],
+  "lines": [
+    "GET is green. DELETE is red.",
+    "Enter sends it.",
+    "a 404 is data, not an exception.",
+    "Hey thanks for using Pia."
+  ],
+  "words": [
+    {
+      "word": "GET",
+      "thing": "envelope"
+    },
+    {
+      "word": "POST",
+      "thing": "envelope"
+    },
+    {
+      "word": "200 OK",
+      "thing": "stamp"
+    },
+    {
+      "word": "json",
+      "thing": "sticky"
+    },
+    {
+      "word": "enter",
+      "thing": "keycap"
+    },
+    {
+      "word": "cors",
+      "thing": "cable"
+    }
+  ],
+  "list": [
+    [
+      "GET /posts/1",
+      "200 OK"
+    ],
+    [
+      "POST /users",
+      "201 Created"
+    ],
+    [
+      "PUT /posts/1",
+      "200 OK"
+    ],
+    [
+      "DELETE /comments/5",
+      "200 OK"
+    ]
+  ],
+  "chat": [
+    {
+      "from": "you",
+      "text": "why is cors blocking me"
+    },
+    {
+      "from": "us",
+      "text": "route it through the proxy."
+    },
+    {
+      "from": "you",
+      "text": "200. thanks."
+    }
+  ],
+  "world": [
+    {
+      "name": "envelope",
+      "file": "art/envelope.svg"
+    },
+    {
+      "name": "stamp",
+      "file": "art/stamp.svg"
+    },
+    {
+      "name": "keycap",
+      "file": "art/keycap.svg"
+    },
+    {
+      "name": "duck",
+      "file": "art/duck.svg"
+    },
+    {
+      "name": "coffee",
+      "file": "art/coffee.svg"
+    },
+    {
+      "name": "cable",
+      "file": "art/cable.svg"
+    },
+    {
+      "name": "sticky",
+      "file": "art/sticky.svg"
+    }
+  ],
+  "dials": {
+    "loud": 0.55,
+    "play": 0.45,
+    "clean": 0.8,
+    "hand": 0.3
+  },
+  "avoid": []
+}
