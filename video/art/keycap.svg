@@ -1,13 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420">
-  <!-- the extruded underside -->
-  <rect x="60" y="112" width="560" height="218" rx="26" fill="#4a4a4a"/>
-  <!-- the cap -->
-  <rect x="60" y="84" width="560" height="218" rx="26" fill="#d2d2d2"/>
-  <!-- inset border, the moulding -->
-  <rect x="84" y="106" width="512" height="174" rx="16" fill="none" stroke="#a9a9a9" stroke-width="5"/>
-  <!-- the enter glyph -->
-  <g stroke="#666666" stroke-width="15" stroke-linecap="round" fill="none">
-    <path d="M496 152 H310 V236"/>
-    <path d="M262 192 L310 240 L358 192"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420"><rect width="560" height="218" x="60" y="112" fill="#4a4a4a" rx="26"/><rect width="560" height="218" x="60" y="84" fill="#d2d2d2" rx="26"/><rect width="512" height="174" x="84" y="106" fill="none" stroke="#a9a9a9" stroke-width="5" rx="16"/><g fill="none" stroke="#666" stroke-linecap="round" stroke-width="15"><path d="M496 152 H310 V236"/><path d="M262 192 L310 240 L358 192"/></g></svg>
