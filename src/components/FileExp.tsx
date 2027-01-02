@@ -34,7 +34,7 @@ const ActionButton = ({ label, icon, onClick }: ActionButtonProps) => (
     type="button"
     aria-label={label}
     tabIndex={-1}
-    className="flex size-5 shrink-0 items-center justify-center rounded-sm text-gray-400 opacity-0 transition-opacity group-hover:opacity-100 hover:bg-white/10 hover:text-white focus-visible:opacity-100 focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:outline-none"
+    className="flex size-5 shrink-0 items-center justify-center rounded-md text-white/40 opacity-0 transition group-hover:opacity-100 hover:bg-white/10 hover:text-white focus-visible:opacity-100 focus-visible:ring-1 focus-visible:ring-blue-400 focus-visible:outline-none"
     onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
       // Both are needed. stopPropagation stops the React handlers above us,
       // but a button nested in an <a> still runs the browser's default action,
@@ -78,7 +78,7 @@ const RenameInput = ({ initial, onCommit, onCancel }: RenameInputProps) => {
       type="text"
       aria-label="Node name"
       spellCheck={false}
-      className="min-w-0 flex-1 rounded-sm bg-white/10 px-1 py-0.5 text-sm text-white focus:outline-none"
+      className="min-w-0 flex-1 rounded-md border border-blue-400/60 bg-white/10 px-1.5 py-0.5 text-sm text-white focus:outline-none"
       value={value}
       onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
         setValue(e.target.value)
@@ -158,7 +158,7 @@ const Node = ({ node, depth }: NodeProps) => {
         size={14}
         aria-hidden
         className={cn(
-          'mr-1 shrink-0 transition-transform duration-200',
+          'mr-1 shrink-0 text-white/40 transition-transform duration-200',
           expand ? 'rotate-0' : '-rotate-90',
         )}
       />
@@ -176,7 +176,7 @@ const Node = ({ node, depth }: NodeProps) => {
         icon={File02Icon}
         size={16}
         aria-hidden
-        className="mr-2 shrink-0 text-gray-400"
+        className="mr-2 shrink-0 text-white/40"
       />
     </>
   )
@@ -184,7 +184,7 @@ const Node = ({ node, depth }: NodeProps) => {
   const actions = (
     <div
       className={cn(
-        'ml-auto flex shrink-0 items-center gap-0.5 pl-1',
+        'ml-auto flex shrink-0 items-center gap-0.5 pr-1 pl-1',
         !isRenaming &&
           'opacity-0 group-hover:opacity-100 focus-within:opacity-100',
       )}
@@ -228,12 +228,12 @@ const Node = ({ node, depth }: NodeProps) => {
   )
 
   const sharedClassName =
-    'group flex w-full min-w-0 cursor-pointer items-center rounded-sm py-1.5 pr-1 text-sm text-gray-300 transition-colors select-none hover:bg-white/10 hover:text-white focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:outline-none'
+    'group flex w-full min-w-0 cursor-pointer items-center rounded-md py-1.5 pr-1 text-sm text-white/70 transition-colors select-none hover:bg-white/[0.07] hover:text-white focus-visible:ring-1 focus-visible:ring-blue-400 focus-visible:outline-none'
 
   if (node.isFolder) {
     return (
       <div className="w-full min-w-0" role="none">
-        <div className="group flex w-full min-w-0 items-center rounded-sm">
+        <div className="group flex w-full min-w-0 items-center rounded-md">
           <div
             role="treeitem"
             aria-level={depth + 1}
@@ -288,7 +288,7 @@ const Node = ({ node, depth }: NodeProps) => {
           className={({ isActive }) =>
             cn(
               sharedClassName,
-              isActive ? 'bg-white/10 text-white' : 'text-gray-300',
+              isActive ? 'bg-white/10 text-white' : 'text-white/70',
             )
           }
           style={{ paddingLeft: `${depth * 12 + 8}px` }}
@@ -321,7 +321,7 @@ const FileExp = ({
           type="button"
           aria-label="Close file explorer"
           onClick={onClose}
-          className="absolute inset-y-0 left-11 z-30 w-full cursor-default bg-black/60 sm:left-14 lg:hidden"
+          className="absolute inset-y-0 left-11 z-30 w-full cursor-default bg-black/60 backdrop-blur-[2px] sm:left-14 lg:hidden"
         />
       )}
 
@@ -330,17 +330,19 @@ const FileExp = ({
         aria-label="File explorer"
         className={cn(
           'bg-dgray border-lgray flex h-full w-64 max-w-[80vw] shrink-0 flex-col overflow-y-auto overscroll-contain border-r py-2 text-white',
-          'absolute inset-y-0 left-11 z-40 shadow-2xl sm:left-14 lg:static lg:left-0 lg:z-auto lg:w-56 lg:max-w-none lg:shadow-none xl:w-72',
+          'absolute inset-y-0 left-11 z-40 shadow-2xl shadow-black/50 sm:left-14 lg:static lg:left-0 lg:z-auto lg:w-56 lg:max-w-none lg:shadow-none xl:w-72',
           fileExpIsOpen ? 'flex' : 'hidden',
         )}
       >
         <div className="flex shrink-0 items-center justify-between gap-2 px-3 pb-2">
-          <p className="truncate text-sm">Collection</p>
+          <p className="truncate text-xs font-medium tracking-wide text-white/50 uppercase select-none">
+            Collection
+          </p>
           <div className="flex shrink-0 items-center gap-0.5">
             <button
               type="button"
               aria-label="New request"
-              className="flex size-6 items-center justify-center rounded-sm text-white/70 hover:bg-white/10 hover:text-white focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:outline-none"
+              className="flex size-6 items-center justify-center rounded-md text-white/60 transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-1 focus-visible:ring-blue-400 focus-visible:outline-none"
               onClick={() => addNode(null, false)}
             >
               <HugeiconsIcon icon={AddCircleIcon} size={15} aria-hidden />
@@ -348,7 +350,7 @@ const FileExp = ({
             <button
               type="button"
               aria-label="New folder"
-              className="flex size-6 items-center justify-center rounded-sm text-white/70 hover:bg-white/10 hover:text-white focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:outline-none"
+              className="flex size-6 items-center justify-center rounded-md text-white/60 transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-1 focus-visible:ring-blue-400 focus-visible:outline-none"
               onClick={() => addNode(null, true)}
             >
               <HugeiconsIcon icon={FolderPlusIcon} size={15} aria-hidden />
@@ -360,10 +362,10 @@ const FileExp = ({
           id="file-tree"
           role="tree"
           aria-label="Requests"
-          className="min-w-0"
+          className="flex min-w-0 flex-col gap-0.5 px-1.5"
         >
           {nodes.length === 0 ? (
-            <p className="px-3 text-sm text-white/45">
+            <p className="px-2 py-1 text-sm leading-relaxed text-white/40">
               Nothing here yet. Add a request to get started.
             </p>
           ) : (

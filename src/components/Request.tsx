@@ -78,14 +78,14 @@ const Request = () => {
   }
 
   return (
-    <section className="bg-dgray flex min-h-[22rem] w-full flex-col rounded-md sm:min-h-[24rem] lg:h-full lg:min-h-0 lg:w-1/2 lg:min-w-0 lg:shrink-0 lg:overflow-hidden">
+    <section className="bg-dgray flex min-h-[22rem] w-full flex-col rounded-md border border-white/5 sm:min-h-[24rem] lg:h-full lg:min-h-0 lg:w-1/2 lg:min-w-0 lg:shrink-0 lg:overflow-hidden">
       <div
         ref={tablistRef}
         role="tablist"
         aria-label="Request sections"
         onKeyDown={handleTabListKeyDown}
         className={cn(
-          'mt-2 flex w-full shrink-0 scrollbar-none items-center gap-1 overflow-x-auto overscroll-x-contain px-1 text-white sm:mt-5 sm:w-fit sm:justify-around sm:gap-2 sm:px-0',
+          'mt-2 flex w-full shrink-0 scrollbar-none items-center gap-1 overflow-x-auto overscroll-x-contain border-b border-white/5 px-2 pb-2 text-white sm:mt-3 sm:gap-1.5 sm:px-3',
         )}
       >
         {tabArr.map((item) => {
@@ -107,8 +107,8 @@ const Request = () => {
               aria-controls={isSelected ? panelId(item) : undefined}
               tabIndex={isSelected ? 0 : -1}
               className={cn(
-                'flex h-fit w-fit shrink-0 items-center gap-1 rounded-md px-2 py-1 font-mono text-sm whitespace-nowrap hover:bg-white/5 focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:outline-none',
-                isSelected && 'bg-white/10',
+                'flex h-8 w-fit shrink-0 items-center gap-1.5 rounded-md px-2 font-mono text-sm whitespace-nowrap text-white/60 transition-colors hover:bg-white/[0.06] hover:text-white focus-visible:ring-1 focus-visible:ring-blue-400 focus-visible:outline-none',
+                isSelected && 'bg-white/10 text-white',
               )}
               onClick={() => setCurrTab(item)}
             >
@@ -117,8 +117,8 @@ const Request = () => {
                 <span
                   aria-hidden
                   className={cn(
-                    'text-sm',
-                    item === 'Params' ? 'text-green-500' : 'text-amber-500',
+                    'text-xs font-semibold tabular-nums',
+                    item === 'Params' ? 'text-green-400' : 'text-amber-400',
                   )}
                 >
                   {count}

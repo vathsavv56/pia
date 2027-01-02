@@ -22,7 +22,7 @@ const statusColor: Record<StatusKind, string> = {
 
 /** The pane keeps the same box at every state; only its contents change. */
 const paneStyles =
-  'bg-lgray flex min-h-[16rem] w-full flex-col overflow-y-auto overscroll-contain rounded-md p-2 sm:min-h-[18rem] sm:p-4 lg:h-full lg:min-h-0 lg:w-1/2 lg:min-w-0 lg:shrink-0 lg:p-5'
+  'bg-lgray border-white/5 flex min-h-[16rem] w-full flex-col overflow-y-auto overscroll-contain rounded-md border p-3 sm:min-h-[18rem] sm:p-4 lg:h-full lg:min-h-0 lg:w-1/2 lg:min-w-0 lg:shrink-0 lg:p-5'
 
 const formatSize = (bytes: number) => {
   if (bytes < 1024) return `${bytes} B`
@@ -48,7 +48,8 @@ const KIND_LABEL: Record<DisplayKind, string> = {
 const headerContentType = (response: ApiResponse): string => {
   if (response.contentType) return response.contentType
   for (const [key, value] of Object.entries(response.headers)) {
-    if (key.toLowerCase() === 'content-type') return value.split(';')[0]?.trim().toLowerCase() ?? ''
+    if (key.toLowerCase() === 'content-type')
+      return value.split(';')[0]?.trim().toLowerCase() ?? ''
   }
   return ''
 }
@@ -113,7 +114,9 @@ const detectDisplayKind = (response: ApiResponse): DisplayKind => {
 const formatXml = (raw: string): string => {
   const tokens = raw
     .replace(/>\s+</g, '><')
-    .match(/<!--[\s\S]*?-->|<\?[\s\S]*?\?>|<!\[CDATA\[[\s\S]*?\]\]>|<\/?[^>]+>|[^<]+/g)
+    .match(
+      /<!--[\s\S]*?-->|<\?[\s\S]*?\?>|<!\[CDATA\[[\s\S]*?\]\]>|<\/?[^>]+>|[^<]+/g,
+    )
   if (!tokens) return raw
   let depth = 0
   const lines: string[] = []
@@ -181,21 +184,21 @@ const HeadersTable = ({ headers }: HeadersTableProps) => {
   const entries = Object.entries(headers)
 
   if (entries.length === 0) {
-    return <p className="text-sm text-white/50">No headers came back.</p>
+    return <p className="text-sm text-white/40">No headers came back.</p>
   }
 
   return (
-    <table className="w-full table-fixed text-left font-mono text-xs sm:text-sm">
+    <table className="w-full table-fixed text-left font-mono text-xs">
       <tbody>
         {entries.map(([key, value]) => (
           <tr
             key={key}
-            className="border-b border-white/5 transition-colors last:border-0 hover:bg-white/5"
+            className="border-b border-white/5 transition-colors last:border-0 hover:bg-white/[0.03]"
           >
-            <td className="w-[30%] py-1.5 pr-4 align-top font-medium break-all text-blue-500">
+            <td className="w-[32%] py-1.5 pr-4 align-top font-medium break-all text-blue-400">
               {key}
             </td>
-            <td className="py-1.5 align-top break-all text-green-500">
+            <td className="py-1.5 align-top break-all text-green-400">
               {value}
             </td>
           </tr>
@@ -218,24 +221,27 @@ const Disclosure = ({ label, children }: DisclosureProps) => {
       <button
         type="button"
         aria-expanded={toggle}
-        className="mb-2 flex items-center gap-2 text-white/80 focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:outline-none"
+        className="group mb-1.5 flex items-center gap-1.5 rounded-md pr-2 text-white/60 transition-colors hover:text-white focus-visible:ring-1 focus-visible:ring-blue-400 focus-visible:outline-none"
         onClick={() => setToggle((prev) => !prev)}
       >
-        <span className="flex size-6 shrink-0 items-center justify-center rounded-md hover:bg-white/10">
+        <span className="flex size-5 shrink-0 items-center justify-center rounded-md transition-colors group-hover:bg-white/[0.06]">
           <HugeiconsIcon
             icon={ArrowDown01Icon}
+            size={14}
             aria-hidden
             className={cn(
-              'text-white/60 transition-transform duration-300',
+              'text-white/50 transition-transform duration-200',
               toggle ? 'rotate-0' : '-rotate-90',
             )}
           />
         </span>
-        <span className="text-sm font-medium select-none">{label}</span>
+        <span className="text-xs font-medium tracking-wide uppercase select-none">
+          {label}
+        </span>
       </button>
 
       {toggle && (
-        <div className="bg-lgray mr-2 ml-6 rounded-md border border-white/5 p-3 sm:ml-8">
+        <div className="mr-2 ml-5 rounded-md border border-white/5 bg-black/15 p-3 sm:ml-6">
           {children}
         </div>
       )}
@@ -244,13 +250,13 @@ const Disclosure = ({ label, children }: DisclosureProps) => {
 }
 
 const Empty = () => (
-  <p className="text-sm text-white/50">
+  <p className="text-sm leading-relaxed text-white/40">
     Send a request and the response shows up here.
   </p>
 )
 
 const RawPre = ({ text }: { text: string }) => (
-  <pre className="font-mono text-xs break-all whitespace-pre-wrap text-white/80 sm:text-sm">
+  <pre className="scrollbar-none overflow-x-auto rounded-md border border-white/5 bg-black/15 p-3 font-mono text-xs leading-relaxed break-all whitespace-pre-wrap text-white/75 sm:text-[13px]">
     {text}
   </pre>
 )
@@ -265,15 +271,17 @@ const NumberedCode = ({
 }) => {
   const lines = useMemo(() => code.split('\n'), [code])
   return (
-    <pre className="overflow-x-auto font-mono text-xs leading-6 text-white/80 sm:text-sm">
+    <pre className="scrollbar-none overflow-x-auto rounded-md border border-white/5 bg-black/15 p-3 font-mono text-xs leading-6 text-white/75 sm:text-[13px]">
       <code>
         {lines.map((line, idx) => (
           <span key={idx} className="flex">
-            <span className="w-10 shrink-0 pr-3 text-right text-white/25 select-none">
+            <span className="w-8 shrink-0 pr-3 text-right text-white/20 select-none">
               {idx + 1}
             </span>
             <span className="min-w-0 flex-1 break-all whitespace-pre-wrap">
-              {highlightKey ? highlightMarkup(line, `${highlightKey}-${idx}`) : line}
+              {highlightKey
+                ? highlightMarkup(line, `${highlightKey}-${idx}`)
+                : line}
             </span>
           </span>
         ))}
@@ -327,7 +335,14 @@ const Response = () => {
   if (isLoading) {
     return (
       <section aria-label="Response" aria-busy="true" className={paneStyles}>
-        <p role="status" className="text-sm text-white/60">
+        <p
+          role="status"
+          className="flex items-center gap-2 text-sm text-white/60"
+        >
+          <span
+            aria-hidden
+            className="size-3.5 animate-spin rounded-full border-2 border-white/15 border-t-white/70"
+          />
           Sending request...
         </p>
       </section>
@@ -347,7 +362,7 @@ const Response = () => {
       <section aria-label="Response" className={paneStyles}>
         <div
           role="alert"
-          className="flex items-start gap-2 rounded-md border border-red-500/40 bg-red-500/10 p-3"
+          className="flex items-start gap-2.5 rounded-md border border-red-500/25 bg-red-500/[0.08] p-3"
         >
           <HugeiconsIcon
             icon={AlertCircleIcon}
@@ -361,7 +376,7 @@ const Response = () => {
                 ? 'Request not sent'
                 : 'Request failed'}
             </p>
-            <p className="mt-1 text-sm break-words text-white/70">
+            <p className="mt-1 text-sm leading-relaxed break-words text-white/60">
               {result.error.message}
             </p>
           </div>
@@ -394,16 +409,16 @@ const Response = () => {
   const renderBody = () => {
     switch (kind) {
       case 'empty':
-        return <p className="text-sm text-white/50">Empty body.</p>
+        return <p className="text-sm text-white/40">Empty body.</p>
 
       case 'image': {
         const src = response.dataUrl
         if (!src) {
           return (
-            <div className="rounded-md border border-white/10 bg-white/5 p-4 text-sm text-white/60">
-              Image response ({contentType || 'unknown type'}). Preview is
-              only available for freshly sent requests — resend to load the
-              image bytes.
+            <div className="rounded-md border border-white/10 bg-white/[0.03] p-4 text-sm leading-relaxed text-white/50">
+              Image response ({contentType || 'unknown type'}). Preview is only
+              available for freshly sent requests — resend to load the image
+              bytes.
             </div>
           )
         }
@@ -415,7 +430,7 @@ const Response = () => {
               alt={`Response (${contentType})`}
               className="max-h-96 w-auto max-w-full rounded-md border border-white/10 bg-white object-contain"
             />
-            <p className="mt-2 font-mono text-xs text-white/40">
+            <p className="mt-2 font-mono text-[11px] text-white/40">
               {contentType} · {formatSize(response.sizeBytes)}
             </p>
           </div>
@@ -427,15 +442,17 @@ const Response = () => {
           return <RawPre text={response.raw} />
         }
         return (
-          <JsonView
-            value={response.data as object}
-            style={{
-              ...githubDarkTheme,
-              backgroundColor: 'transparent',
-              fontSize: '14px',
-              lineHeight: '2',
-            }}
-          />
+          <div className="scrollbar-none overflow-x-auto rounded-md border border-white/5 bg-black/15 p-3">
+            <JsonView
+              value={response.data as object}
+              style={{
+                ...githubDarkTheme,
+                backgroundColor: 'transparent',
+                fontSize: '13px',
+                lineHeight: '1.9',
+              }}
+            />
+          </div>
         )
 
       case 'xml': {
@@ -459,7 +476,7 @@ const Response = () => {
               srcDoc={response.raw}
               className="h-80 w-full rounded-md border border-white/10 bg-white"
             />
-            <p className="mt-2 text-xs text-white/40">
+            <p className="mt-2 text-[11px] text-white/40">
               Sandboxed preview — scripts and same-origin access are blocked.
             </p>
           </div>
@@ -476,46 +493,43 @@ const Response = () => {
   }
 
   return (
-    <section
-      aria-label="Response"
-      className="bg-lgray flex min-h-[16rem] w-full flex-col overflow-y-auto overscroll-contain rounded-md p-2 sm:min-h-[18rem] sm:p-4 lg:h-full lg:min-h-0 lg:w-1/2 lg:min-w-0 lg:shrink-0 lg:p-5"
-    >
+    <section aria-label="Response" className={paneStyles}>
       {/* Status line */}
-      <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1">
+      <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-white/5 pb-3">
         <span
           className={cn(
-            'font-mono text-lg font-medium',
+            'font-mono text-base font-medium sm:text-lg',
             statusColor[response.kind],
           )}
         >
           {response.status} {response.statusText}
         </span>
-        <span className="flex items-center gap-1 text-xs text-white/55">
+        <span className="flex items-center gap-1 text-xs text-white/50 tabular-nums">
           <HugeiconsIcon icon={ClockIcon} size={13} aria-hidden />
           {response.durationMs} ms
         </span>
-        <span className="text-xs text-white/55">
+        <span className="text-xs text-white/50 tabular-nums">
           {formatSize(response.sizeBytes)}
         </span>
         <span
           title={contentType || 'unknown content type'}
-          className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[11px] text-white/70"
+          className="rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[10px] tracking-wide text-white/60 uppercase"
         >
           {KIND_LABEL[kind]}
         </span>
         {kind !== 'empty' && (
-          <div className="ml-auto flex items-center gap-1">
+          <div className="ml-auto flex items-center gap-0.5 rounded-md border border-white/5 bg-white/[0.03] p-0.5">
             {tabs.map((mode) => (
               <button
                 key={mode}
                 type="button"
                 aria-pressed={activeView === mode}
                 className={cn(
-                  'rounded-md px-2 py-1 text-xs capitalize transition-colors',
-                  'focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:outline-none',
+                  'rounded px-2 py-1 text-xs capitalize transition-colors',
+                  'focus-visible:ring-1 focus-visible:ring-blue-400 focus-visible:outline-none',
                   activeView === mode
                     ? 'bg-white/10 text-white'
-                    : 'text-white/50 hover:text-white',
+                    : 'text-white/45 hover:bg-white/5 hover:text-white',
                 )}
                 onClick={() => setView(mode)}
               >
@@ -526,7 +540,7 @@ const Response = () => {
               <button
                 type="button"
                 onClick={handleCopy}
-                className="rounded-md px-2 py-1 text-xs text-white/50 transition-colors hover:text-white focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:outline-none"
+                className="rounded px-2 py-1 text-xs text-white/45 transition-colors hover:bg-white/5 hover:text-white focus-visible:ring-1 focus-visible:ring-blue-400 focus-visible:outline-none"
               >
                 {copied ? 'Copied' : 'Copy'}
               </button>

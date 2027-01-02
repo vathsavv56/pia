@@ -23,9 +23,6 @@ const authIcon: Record<AuthType, IconSvgElement> = {
   'API Key': Key01Icon,
 }
 
-const inputStyles =
-  'focus:outline-none rounded-md px-2 py-2 focus:ring-1 focus:ring-blue-500 placeholder:text-white/55 hover:cursor-default bg-transparent'
-
 interface FieldProps {
   icon: IconSvgElement
   value: string
@@ -47,8 +44,13 @@ const Field = ({
   className,
   endAdornment,
 }: FieldProps) => (
-  <div className="flex w-full items-center gap-2 rounded-md bg-white/5 px-2 focus-within:ring-1 focus-within:ring-blue-500">
-    <HugeiconsIcon icon={icon} size={15} className="shrink-0 text-white/40" />
+  <div className="flex w-full items-center gap-2 rounded-md border border-white/5 bg-white/[0.04] px-2.5 transition-colors focus-within:border-white/10 focus-within:bg-white/[0.06] focus-within:ring-1 focus-within:ring-blue-400">
+    <HugeiconsIcon
+      icon={icon}
+      size={15}
+      className="shrink-0 text-white/35"
+      aria-hidden
+    />
 
     <input
       type={type}
@@ -60,8 +62,7 @@ const Field = ({
         onChange(e.target.value)
       }
       className={cn(
-        inputStyles,
-        'w-full px-0 py-1.5 text-base hover:cursor-text focus:ring-0 sm:text-sm',
+        'w-full min-w-0 bg-transparent px-0 py-2 text-base placeholder:text-white/35 focus:outline-none sm:text-sm',
         mono ? 'font-mono' : '',
         className,
       )}
@@ -78,10 +79,10 @@ const Auth = () => {
 
   return (
     <div className="flex h-full w-full flex-col text-white">
-      <div className="min-h-0 flex-1 scrollbar-none overflow-y-auto overscroll-contain p-1 pb-2">
+      <div className="min-h-0 flex-1 scrollbar-none overflow-y-auto overscroll-contain p-2 sm:p-3">
         {auth.type === 'None' && (
           <div className="flex h-full w-full items-center justify-center">
-            <p className="text-sm text-white/55 select-none">
+            <p className="max-w-xs text-center text-sm text-white/40 select-none">
               This request does not use authentication
             </p>
           </div>
@@ -94,7 +95,7 @@ const Auth = () => {
               value={auth.username}
               onChange={(username) => setAuth({ ...auth, username })}
               placeholder="Username"
-              className="text-emerald-500"
+              className="text-emerald-400"
             />
             <Field
               icon={LockIcon}
@@ -102,7 +103,7 @@ const Auth = () => {
               onChange={(password) => setAuth({ ...auth, password })}
               placeholder="Password"
               type={isPasswordVisible ? 'text' : 'password'}
-              className="text-yellow-500"
+              className="text-yellow-400"
               endAdornment={
                 <button
                   type="button"
@@ -110,11 +111,12 @@ const Auth = () => {
                     isPasswordVisible ? 'Hide password' : 'Show password'
                   }
                   onClick={() => setIsPasswordVisible((prev) => !prev)}
-                  className="flex size-5 shrink-0 items-center justify-center rounded-sm text-white/40 hover:text-white"
+                  className="flex size-6 shrink-0 items-center justify-center rounded-md text-white/40 transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-1 focus-visible:ring-blue-400 focus-visible:outline-none"
                 >
                   <HugeiconsIcon
                     icon={isPasswordVisible ? EyeIcon : EyeClosedIcon}
                     size={14}
+                    aria-hidden
                   />
                 </button>
               }
@@ -130,9 +132,9 @@ const Auth = () => {
               onChange={(token) => setAuth({ ...auth, token })}
               placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"
               mono
-              className="text-blue-500"
+              className="text-blue-400"
             />
-            <p className="px-1 font-mono text-xs text-white/55">
+            <p className="px-1 font-mono text-[11px] text-white/40">
               Sent as an Authorization: Bearer header
             </p>
           </div>
@@ -146,7 +148,7 @@ const Auth = () => {
               onChange={(key) => setAuth({ ...auth, key })}
               placeholder="Key"
               mono
-              className="text-emerald-500"
+              className="text-emerald-400"
             />
             <Field
               icon={Key01Icon}
@@ -154,13 +156,13 @@ const Auth = () => {
               onChange={(value) => setAuth({ ...auth, value })}
               placeholder="Value"
               mono
-              className="text-yellow-500"
+              className="text-yellow-400"
             />
           </div>
         )}
       </div>
 
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-1 border-t border-white/5 px-2 py-1.5">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-white/5 px-2.5 py-2">
         <Dropdown
           label="Authentication type"
           value={auth.type}
@@ -177,7 +179,7 @@ const Auth = () => {
           <div
             role="group"
             aria-label="API key location"
-            className="flex shrink-0 items-center gap-0.5 rounded-md bg-white/5 p-0.5"
+            className="flex shrink-0 items-center gap-0.5 rounded-md border border-white/5 bg-white/[0.04] p-0.5"
           >
             {apiKeyLocationArr.map((item) => (
               <button
@@ -185,7 +187,7 @@ const Auth = () => {
                 type="button"
                 aria-pressed={auth.location === item}
                 className={cn(
-                  'rounded px-2 py-1 font-mono text-xs text-white/60 hover:bg-white/5 focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:outline-none',
+                  'rounded px-2 py-1 font-mono text-xs text-white/50 transition-colors hover:text-white focus-visible:ring-1 focus-visible:ring-blue-400 focus-visible:outline-none',
                   auth.location === item && 'bg-white/10 text-white',
                 )}
                 onClick={() => setAuth({ ...auth, location: item })}
@@ -196,7 +198,7 @@ const Auth = () => {
           </div>
         ) : (
           auth.type !== 'None' && (
-            <span className="truncate font-mono text-xs text-white/50">
+            <span className="truncate font-mono text-[11px] text-white/40">
               {auth.type === 'Basic'
                 ? 'Sent as an Authorization: Basic header'
                 : auth.type === 'Bearer' && auth.token.trim() !== ''

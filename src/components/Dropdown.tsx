@@ -142,17 +142,25 @@ const Dropdown = <T extends string>({
         aria-controls={isOpen ? menuId : undefined}
         disabled={disabled}
         className={cn(
-          'flex h-8 items-center gap-1 rounded-md px-2 font-mono text-sm text-white focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:outline-none',
+          'flex h-8 items-center gap-1 rounded-md px-2 font-mono text-sm transition-colors focus-visible:ring-1 focus-visible:ring-blue-400 focus-visible:outline-none',
           disabled
-            ? 'cursor-not-allowed text-white/50'
-            : 'cursor-pointer hover:bg-white/7',
+            ? 'cursor-not-allowed text-white/40'
+            : 'cursor-pointer text-white hover:bg-white/[0.07]',
           triggerClassName,
         )}
         onClick={() => (isOpen ? setIsOpen(false) : open())}
       >
-        {icon && <HugeiconsIcon icon={icon} size={13} />}
+        {icon && <HugeiconsIcon icon={icon} size={13} aria-hidden />}
         <span>{selected?.label ?? value}</span>
-        <HugeiconsIcon icon={UnfoldMoreDownIcon} size={14} />
+        <HugeiconsIcon
+          icon={UnfoldMoreDownIcon}
+          size={14}
+          aria-hidden
+          className={cn(
+            'text-white/40 transition-transform duration-150',
+            isOpen && 'rotate-180',
+          )}
+        />
       </button>
 
       {isOpen && (
@@ -165,8 +173,8 @@ const Dropdown = <T extends string>({
           tabIndex={-1}
           onKeyDown={handleMenuKeyDown}
           className={cn(
-            'bg-lgray absolute left-0 z-50 w-32 scrollbar-none rounded-xl border border-white/10 p-1 shadow-md focus:outline-none',
-            placement === 'top' ? 'bottom-full mb-1' : 'top-full mt-1',
+            'bg-lgray absolute left-0 z-50 min-w-36 scrollbar-none rounded-lg border border-white/10 p-1 shadow-xl ring-1 shadow-black/40 ring-black/20 focus:outline-none',
+            placement === 'top' ? 'bottom-full mb-1.5' : 'top-full mt-1.5',
             menuClassName,
           )}
         >
@@ -179,8 +187,9 @@ const Dropdown = <T extends string>({
               onMouseEnter={() => setActiveValue(option.value)}
               onClick={() => commit(option.value)}
               className={cn(
-                'flex w-full cursor-pointer items-center gap-1.5 rounded px-2 py-1.5 text-left font-mono text-sm text-white hover:bg-white/10',
+                'flex w-full cursor-pointer items-center gap-1.5 rounded-md px-2 py-1.5 text-left font-mono text-sm text-white transition-colors hover:bg-white/10',
                 option.value === activeValue && 'bg-white/10',
+                option.value === value && 'font-semibold',
                 option.className,
                 optionClassName,
               )}
@@ -193,7 +202,8 @@ const Dropdown = <T extends string>({
                     <HugeiconsIcon
                       icon={option.icon}
                       size={13}
-                      className="text-white/60"
+                      className="text-white/50"
+                      aria-hidden
                     />
                   )}
                   <span>{option.label}</span>

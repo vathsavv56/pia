@@ -33,29 +33,30 @@ const FileNodeTab = ({ node, onClose }: FileNodeProps) => {
       aria-label={`${method} ${node.name}`}
       className={({ isActive }) =>
         cn(
-          'flex h-8 shrink-0 items-center rounded-md px-1.5 transition-colors',
-          'bg-lgray hover:bg-white/10 focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:outline-none',
-          isActive && 'bg-white/10 ring-1 ring-white/20',
+          'bg-lgray flex h-8 shrink-0 items-center rounded-md border border-transparent pr-1 pl-2 transition-colors',
+          'hover:border-white/5 hover:bg-white/[0.07] focus-visible:ring-1 focus-visible:ring-blue-400 focus-visible:outline-none',
+          isActive &&
+            'border-white/10 bg-white/10 text-white ring-1 ring-white/10',
         )
       }
     >
       <span
         className={cn(
-          'mt-0.5 shrink-0 font-mono text-[10px] leading-none font-medium',
+          'shrink-0 font-mono text-[10px] leading-none font-medium tracking-wide',
           colorOf(method),
         )}
       >
         {method}
       </span>
 
-      <span className="max-w-20 min-w-0 truncate px-1 text-sm text-white sm:max-w-32">
+      <span className="max-w-20 min-w-0 truncate px-1.5 text-sm text-white/85 sm:max-w-36">
         {node.name}
       </span>
 
       <button
         type="button"
         aria-label={`Close ${node.name}`}
-        className="flex size-7 shrink-0 items-center justify-center rounded-sm text-gray-400 transition-all hover:bg-white/10 hover:text-white focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:outline-none"
+        className="flex size-5 shrink-0 items-center justify-center rounded-md text-white/35 transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-1 focus-visible:ring-blue-400 focus-visible:outline-none"
         onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
           // Keep the tab strip stable: closing should not navigate.
           e.preventDefault()
@@ -63,7 +64,7 @@ const FileNodeTab = ({ node, onClose }: FileNodeProps) => {
           onClose()
         }}
       >
-        <HugeiconsIcon icon={Cancel01Icon} className="size-3.5" aria-hidden />
+        <HugeiconsIcon icon={Cancel01Icon} className="size-3" aria-hidden />
       </button>
     </NavLink>
   )
@@ -85,7 +86,7 @@ const PageList = () => {
     <div
       role="group"
       aria-label="Open requests"
-      className="mt-1 ml-2 flex h-9 w-[calc(100%-0.5rem)] shrink-0 scrollbar-none items-center gap-2 overflow-x-auto overscroll-x-contain pe-2 sm:mt-2 sm:h-10"
+      className="mx-2 mt-1.5 flex h-9 w-[calc(100%-1rem)] shrink-0 scrollbar-none items-center gap-1.5 overflow-x-auto overscroll-x-contain py-0.5 sm:mt-2 sm:h-10"
     >
       {openNodes.map((node) => (
         <FileNodeTab
@@ -98,15 +99,10 @@ const PageList = () => {
       <button
         type="button"
         aria-label="New request"
-        className="flex size-8 shrink-0 items-center justify-center rounded-md hover:bg-white/5 focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:outline-none"
+        className="flex size-8 shrink-0 items-center justify-center rounded-md text-white/60 transition-colors hover:bg-white/[0.07] hover:text-white focus-visible:ring-1 focus-visible:ring-blue-400 focus-visible:outline-none"
         onClick={() => addNode(null, false)}
       >
-        <HugeiconsIcon
-          icon={PlusIcon}
-          className="text-white"
-          size={13}
-          aria-hidden
-        />
+        <HugeiconsIcon icon={PlusIcon} size={14} aria-hidden />
       </button>
     </div>
   )

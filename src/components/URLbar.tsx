@@ -15,21 +15,21 @@ import { useState } from 'react'
 const methodColor = (method: HttpMethod) => {
   switch (method) {
     case 'GET':
-      return 'text-green-500'
+      return 'text-green-400'
     case 'POST':
-      return 'text-blue-500'
+      return 'text-blue-400'
     case 'PUT':
-      return 'text-yellow-500'
+      return 'text-yellow-400'
     case 'PATCH':
-      return 'text-purple-500'
+      return 'text-purple-400'
     case 'DELETE':
-      return 'text-red-500'
+      return 'text-red-400'
     case 'HEAD':
-      return 'text-cyan-500'
+      return 'text-cyan-400'
     case 'OPTIONS':
-      return 'text-orange-500'
+      return 'text-orange-400'
     default:
-      return 'text-gray-500'
+      return 'text-white/50'
   }
 }
 
@@ -76,83 +76,88 @@ const UrlBar = () => {
 
   return (
     <>
-      <div className="bg-lgray mx-2 flex h-14 w-[calc(100%-1rem)] min-w-0 items-center gap-1 rounded-md px-1.5 sm:h-15 sm:gap-2 sm:px-2">
-      <Dropdown
-        label="HTTP method"
-        value={method}
-        disabled={!isEditable}
-        placement="bottom"
-        options={httpMethodArr.map((m) => ({
-          value: m,
-          label: m,
-          className: methodColor(m),
-        }))}
-        onSelect={setMethod}
-        triggerClassName={cn('font-mono', methodColor(method))}
-        menuClassName="font-mono"
-        optionClassName="block"
-        renderOption={(option) => option.label}
-      />
-
-      <div id="input" className="mx-1 h-6 w-full min-w-0 flex-1 sm:mx-2">
-        <input
-          type="text"
-          aria-label="Request URL"
-          spellCheck={false}
-          readOnly={!isEditable}
-          aria-readonly={!isEditable}
-          title={
-            isEditable
-              ? undefined
-              : 'Open or create a request in the sidebar to edit this.'
-          }
-          className="h-full w-full min-w-0 text-[16px] tracking-wider text-blue-500 placeholder:text-white/50 read-only:cursor-not-allowed read-only:text-white/40 hover:cursor-default focus:outline-none"
-          value={url}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-            setUrl(e.target.value)
-          }
-          onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => {
-            if (e.key === 'Enter' && !e.nativeEvent.isComposing) handleSend()
-          }}
-          placeholder={
-            isHovered ? 'Enter a URL' : 'Hey Thanks For Using Pia ❤️'
-          }
-          onMouseOver={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
+      <div className="bg-lgray mx-2 flex h-14 w-[calc(100%-1rem)] min-w-0 items-center gap-1 rounded-md border border-white/5 px-1.5 transition-colors focus-within:border-white/10 sm:h-15 sm:gap-1.5 sm:px-2">
+        <Dropdown
+          label="HTTP method"
+          value={method}
+          disabled={!isEditable}
+          placement="bottom"
+          options={httpMethodArr.map((m) => ({
+            value: m,
+            label: m,
+            className: methodColor(m),
+          }))}
+          onSelect={setMethod}
+          triggerClassName={cn('font-mono', methodColor(method))}
+          menuClassName="font-mono"
+          optionClassName="block"
+          renderOption={(option) => option.label}
         />
-      </div>
 
-      {isLoading ? (
-        <button
-          id="cancel"
-          type="button"
-          aria-label="Cancel request"
-          className="sm:text-md flex h-8 w-fit shrink-0 items-center justify-center rounded-md bg-red-500 px-3 text-sm text-white hover:cursor-pointer focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-white focus-visible:outline-none sm:px-4"
-          onClick={cancel}
-        >
-          Cancel
-        </button>
-      ) : (
-        <button
-          id="send"
-          type="button"
-          disabled={!canSend}
-          title={showLocalWarning ? 'Local URLs are not supported' : undefined}
-          className={cn(
-            'sm:text-md flex h-8 w-fit shrink-0 items-center justify-center rounded-md px-3 text-sm text-white focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-white focus-visible:outline-none sm:px-4',
-            canSend
-              ? 'bg-blue-500 hover:cursor-pointer'
-              : 'cursor-not-allowed bg-white/15 text-white/50',
-          )}
-          onClick={handleSend}
-        >
-          Send
-        </button>
-      )}
+        <div id="input" className="mx-1 h-6 w-full min-w-0 flex-1 sm:mx-2">
+          <input
+            type="text"
+            aria-label="Request URL"
+            spellCheck={false}
+            readOnly={!isEditable}
+            aria-readonly={!isEditable}
+            title={
+              isEditable
+                ? undefined
+                : 'Open or create a request in the sidebar to edit this.'
+            }
+            className="h-full w-full min-w-0 bg-transparent text-base text-blue-400 placeholder:text-white/35 read-only:cursor-not-allowed read-only:text-white/35 hover:cursor-text focus:outline-none sm:text-sm"
+            value={url}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+              setUrl(e.target.value)
+            }
+            onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => {
+              if (e.key === 'Enter' && !e.nativeEvent.isComposing) handleSend()
+            }}
+            placeholder={
+              isHovered ? 'Enter a URL' : 'Hey Thanks For Using Pia ❤️'
+            }
+            onMouseOver={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
+          />
+        </div>
+
+        {isLoading ? (
+          <button
+            id="cancel"
+            type="button"
+            aria-label="Cancel request"
+            className="flex h-8 shrink-0 items-center justify-center rounded-md bg-red-500 px-3 text-sm font-medium text-white transition-colors hover:bg-red-400 focus-visible:ring-2 focus-visible:ring-red-300/60 focus-visible:outline-none active:bg-red-600 sm:px-4"
+            onClick={cancel}
+          >
+            Cancel
+          </button>
+        ) : (
+          <button
+            id="send"
+            type="button"
+            disabled={!canSend}
+            title={
+              showLocalWarning ? 'Local URLs are not supported' : undefined
+            }
+            className={cn(
+              'flex h-8 shrink-0 items-center justify-center rounded-md px-3 text-sm font-medium text-white transition-colors focus-visible:ring-2 focus-visible:ring-blue-300/60 focus-visible:outline-none sm:px-4',
+              canSend
+                ? 'cursor-pointer bg-blue-500 hover:bg-blue-400 active:bg-blue-600'
+                : 'cursor-not-allowed bg-white/10 text-white/35',
+            )}
+            onClick={handleSend}
+          >
+            Send
+          </button>
+        )}
       </div>
       {showLocalWarning && (
-        <p role="note" className="mx-2 px-1 text-sm font-mono text-red-500">
-          Local URLS are not supported 
+        <p
+          role="note"
+          className="mx-2 rounded-md border border-red-500/25 bg-red-500/10 px-3 py-1.5 font-mono text-xs text-red-300"
+        >
+          Local URLS are not supported
         </p>
       )}
     </>

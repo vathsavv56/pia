@@ -6,16 +6,20 @@ import {
   UserSquareIcon,
 } from '@hugeicons/core-free-icons'
 import LOGO from '@/assets/logo-favicon.svg'
+
 interface NavBarProps {
   toggleFileExp: () => void
 }
+
+const iconButtonClass =
+  'flex size-8 items-center justify-center rounded-lg text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-1 focus-visible:ring-blue-400 focus-visible:outline-none disabled:cursor-not-allowed disabled:text-white/30 disabled:hover:bg-transparent disabled:hover:text-white/30 sm:size-10'
 
 const NavBar = ({ toggleFileExp }: NavBarProps) => {
   return (
     <nav
       id="left-nav"
       className={cn(
-        'border-lgray flex h-full w-11 shrink-0 flex-col items-center justify-between border-r p-1 sm:w-14 sm:p-2 lg:w-16',
+        'border-lgray bg-dgray flex h-full w-11 shrink-0 flex-col items-center justify-between border-r p-1 sm:w-14 sm:p-2 lg:w-16',
       )}
     >
       <div
@@ -33,14 +37,13 @@ const NavBar = ({ toggleFileExp }: NavBarProps) => {
           type="button"
           id="file-exp-toggle"
           aria-label="Toggle file explorer"
-          className={cn(
-            'flex size-8 items-center justify-center rounded-lg hover:bg-white/10 focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:outline-none sm:size-10',
-          )}
+          className={iconButtonClass}
           onClick={toggleFileExp}
         >
           <HugeiconsIcon
             icon={Folder01Icon}
-            className="size-5 text-white sm:size-6"
+            className="size-5 sm:size-6"
+            aria-hidden
           />
         </button>
       </div>
@@ -55,11 +58,12 @@ const NavBar = ({ toggleFileExp }: NavBarProps) => {
           aria-label="Help"
           disabled
           title="Not built yet"
-          className="flex size-8 items-center justify-center rounded-lg hover:bg-white/10 focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:outline-none sm:size-10"
+          className={iconButtonClass}
         >
           <HugeiconsIcon
             icon={HelpCircleIcon}
-            className="size-5 text-white sm:size-6"
+            className="size-5 sm:size-6"
+            aria-hidden
           />
         </button>
         <button
@@ -68,11 +72,12 @@ const NavBar = ({ toggleFileExp }: NavBarProps) => {
           aria-label="Account"
           disabled
           title="Not built yet"
-          className="flex size-8 items-center justify-center rounded-lg hover:bg-white/10 focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:outline-none sm:size-10"
+          className={iconButtonClass}
         >
           <HugeiconsIcon
             icon={UserSquareIcon}
-            className="size-5 text-white/40 sm:size-6"
+            className="size-5 sm:size-6"
+            aria-hidden
           />
         </button>
       </div>
